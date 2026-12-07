@@ -1,0 +1,21 @@
+feature,smoothing,model,bal_acc,acc
+DE,lds,majority,33.3 ± 0.0,42.9 ± 0.0
+DE,lds,logreg,55.5 ± 11.9,54.7 ± 12.7
+DE,lds,knn,49.2 ± 9.0,50.1 ± 9.3
+DE,lds,rbf,55.3 ± 11.8,54.9 ± 11.9
+DE,lds,linsvc,57.1 ± 11.5,56.6 ± 12.1
+DE,none,majority,33.3 ± 0.0,42.9 ± 0.0
+DE,none,logreg,50.7 ± 8.3,49.8 ± 8.1
+DE,none,knn,45.0 ± 8.4,45.1 ± 8.8
+DE,none,rbf,48.7 ± 9.4,48.3 ± 8.5
+DE,none,linsvc,50.0 ± 9.3,49.0 ± 8.9
+ES,lds,majority,33.3 ± 0.0,42.9 ± 0.0
+ES,lds,logreg,50.0 ± 13.7,50.0 ± 13.6
+ES,lds,knn,49.3 ± 9.8,49.3 ± 10.1
+ES,lds,rbf,48.2 ± 12.8,48.7 ± 12.6
+ES,lds,linsvc,52.9 ± 11.3,52.9 ± 11.6
+ES,none,majority,33.3 ± 0.0,42.9 ± 0.0
+ES,none,logreg,46.2 ± 7.6,47.0 ± 6.5
+ES,none,knn,39.5 ± 7.3,41.1 ± 7.7
+ES,none,rbf,45.3 ± 9.0,46.2 ± 8.5
+ES,none,linsvc,46.3 ± 7.9,47.1 ± 6.9

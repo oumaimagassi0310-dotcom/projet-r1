@@ -1,0 +1,24 @@
+                                 test_bal_acc        test_acc       
+                                         mean    std     mean    std
+model    feature band  smoothing                                    
+knn      de      total lds              0.492  0.090    0.501  0.093
+                       none             0.450  0.084    0.451  0.088
+         es      total lds              0.493  0.098    0.493  0.101
+                       none             0.395  0.073    0.411  0.077
+linsvc   de      total lds              0.571  0.115    0.566  0.121
+                       none             0.500  0.093    0.490  0.089
+         es      total lds              0.529  0.113    0.529  0.116
+                       none             0.463  0.079    0.471  0.069
+logreg   de      total lds              0.555  0.119    0.547  0.127
+                       none             0.507  0.083    0.498  0.081
+         es      total lds              0.500  0.137    0.500  0.136
+                       none             0.462  0.076    0.470  0.065
+majority de      total lds              0.333  0.000    0.429  0.000
+                       none             0.333  0.000    0.429  0.000
+         es      total lds              0.333  0.000    0.429  0.000
+                       none             0.333  0.000    0.429  0.000
+rbf      de      total lds              0.553  0.118    0.549  0.119
+                       none             0.487  0.094    0.483  0.085
+         es      total lds              0.482  0.128    0.487  0.126
+                       none             0.453  0.090    0.462  0.085
+[temps] ladder all: 5863.3 s

@@ -191,4 +191,5 @@ films pour tous les sujets (en inter-sujets, le modèle peut reconnaître le fil
 - Les temps de calcul sont notés dans `results/timings.csv`, et les versions dans `requirements.txt`.
 
 ## Journal des modifications
-- *(vide à la création)*
+
+- **2026-12-07 (J2, après extraction, avant tout modèle)** : la règle d'alerte du §9 (décalage > 2 s) a signalé 8 sessions, surtout pour le stimulus 14, avec souvent des écarts de corrélation négligeables. Le test compare une log-puissance non lissée à une DE fournie lissée : son pic est très large, donc il résout mal le décalage. Nous avons ajouté un contrôle plus fin (`src/qc_alignment_perclip.py` : notre DE lissée sur 20 s contre la DE fournie, clip par clip) sur la session la plus signalée (2_1) et sur 1_1. Les décalages optimaux sont répartis autour de 0 (−4 à +4 s, une valeur isolée à −11 s), sans dérive avec le temps ; le stimulus 14 de 2_1 sort à 0 s (r = 0,62). **Décision : aucune exclusion, alignement Excel conservé pour toutes les sessions.** Résultat dans `results/j2_qc_alignment_perclip.txt`.
