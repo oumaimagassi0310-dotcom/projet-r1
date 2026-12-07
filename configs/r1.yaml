@@ -1,0 +1,93 @@
+# Configuration R1 — DE contre ES sur SEED-GER (voir reports/protocole.md)
+seed: 0
+
+paths:
+  raw_dir: data/SEED_GER/SEED_GER/German/01-EEG-raw
+  de_provided_dir: data/SEED_GER/SEED_GER/German/02-EEG-DE-features/eeg_used_1s
+  info_xlsx: data/SEED_GER/SEED_GER/German_information.xlsx
+  interim_dir: data/interim
+  results_dir: results
+  figures_dir: figures
+
+sessions: [1_1, 1_2, 1_3, 2_1, 2_2, 2_3, 3_1, 3_2, 3_3, 4_1, 4_2, 4_3,
+           5_1, 5_2, 6_1, 6_2, 7_1, 7_2, 8_1, 8_2]
+
+preprocessing:
+  cnt_data_format: int32
+  drop_channels: [M1, M2, VEO, HEO]
+  sfreq: 200
+  bandpass: [1.0, 50.0]
+  window_s: 1.0          # sans recouvrement
+  nfft: 512
+  taper: hann
+  de_filter_order: 4     # Butterworth, sosfiltfilt
+
+bands:
+  delta: [1, 3]
+  theta: [4, 7]
+  alpha: [8, 13]
+  beta: [14, 30]
+  gamma: [31, 50]
+
+# Tableau I de Duan et al. 2013 ; la paire F7-F8 apparaît deux fois (n° 2 et 15) : 26 paires distinctes
+asym_pairs:
+  - [FP1, FP2]
+  - [F7, F8]
+  - [F3, F4]
+  - [FT7, FT8]
+  - [FC3, FC4]
+  - [T7, T8]
+  - [P7, P8]
+  - [C3, C4]
+  - [TP7, TP8]
+  - [CP3, CP4]
+  - [P3, P4]
+  - [O1, O2]
+  - [AF3, AF4]
+  - [F5, F6]
+  - [FC5, FC6]
+  - [FC1, FC2]
+  - [C5, C6]
+  - [C1, C2]
+  - [CP5, CP6]
+  - [CP1, CP2]
+  - [P5, P6]
+  - [P1, P2]
+  - [PO7, PO8]
+  - [PO5, PO6]
+  - [PO3, PO4]
+  - [CB1, CB2]
+
+smoothing:
+  conditions: [none, movavg, lds]
+  movavg_window: 20
+  lds_q_over_r: 0.01
+  lds_p0_over_r: 1.0
+
+split:
+  intra_train_positions: [1, 12]   # positions des clips (incluses)
+  intra_test_positions: [13, 18]
+  intra_inner: one_clip_per_class_4folds
+  inter_outer: leave_one_subject_out
+  inter_inner_folds: 3
+  inter_train_stride: 2            # 1 fenêtre sur 2 en apprentissage (contrainte de temps)
+
+models:
+  linsvc:
+    C: [0.001, 0.01, 0.1, 1, 10]
+    C_inter: [0.001, 0.01, 0.1, 1]
+    max_iter: 10000
+  logreg:
+    C: [0.001, 0.01, 0.1, 1, 10]
+    max_iter: 2000
+  knn:
+    k: [1, 5, 15, 31, 61]
+  rbf:
+    C: [0.1, 1, 10]
+    gamma_factor: [0.1, 1, 10]     # × gamma 'scale'
+
+stats:
+  alpha: 0.05
+  bootstrap: 10000
+  window_split_test_fraction: 0.3134   # 1100 / 3510, même proportion que le découpage par clips
+n_jobs: 4
