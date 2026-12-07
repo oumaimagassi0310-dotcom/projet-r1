@@ -79,7 +79,7 @@ def fig_bands():
     df = load("j3_intra")
     ps = per_subject(df[df.smoothing == "lds"])
     cols = BANDS + ["total"]
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.4), gridspec_kw={"width_ratios": [1.4, 1]})
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.4), gridspec_kw={"width_ratios": [1.4, 1], "wspace": 0.35})
     ax = axes[0]
     for feat, off in (("de", -0.2), ("es", 0.2)):
         for i, b in enumerate(cols):
@@ -190,9 +190,11 @@ def fig_leakage():
         print("lancer d'abord : python src/faiblesse.py")
         return
     d = pd.read_csv(f)
-    conds = [("proper", "Réglage par\nvalidation interne"), ("oracle", "Réglage\nsur le test"),
+    # proper = configuration fixée à l'avance (toutes bandes, LDS), C par validation interne ;
+    # oracle = C, bande et lissage choisis ensemble sur le test
+    conds = [("proper", "Protocole fixé\n(C par valid. interne)"), ("oracle", "C, bande, lissage\nchoisis sur le test"),
              ("window_split", "Découpage\npar fenêtres")]
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True, gridspec_kw={"wspace": 0.2})
     for ax, feat in zip(axes, ["de", "es"]):
         g = d[d.feature == feat]
         for i, (c, _) in enumerate(conds):
@@ -200,10 +202,11 @@ def fig_leakage():
         ax.set_xticks(range(3), [n for _, n in conds])
         ax.set_ylim(0, 105)
         chance(ax)
-        ax.set_title(f"{feat.upper()} — gain artificiel : réglage sur test +{100 * (g.oracle - g.proper).mean():.1f} pts, "
-                     f"fenêtres +{100 * (g.window_split - g.proper).mean():.1f} pts", loc="left", fontsize=9)
+        ax.set_title(f"{feat.upper()} — gain artificiel : +{100 * (g.oracle - g.proper).mean():.1f} pts (test), "
+                     f"+{100 * (g.window_split - g.proper).mean():.1f} pts (fenêtres)", loc="left", fontsize=9)
     axes[0].set_ylabel("Accuracy équilibrée (%)")
-    fig.suptitle("Faiblesses du protocole — intra-séance, 8 sujets (points)", x=0.01, ha="left", fontsize=10)
+    fig.suptitle("Faiblesses du protocole — intra-séance, toutes bandes, SVM linéaire, 8 sujets",
+                 x=0.01, ha="left", fontsize=10)
     save(fig, "leakage")
 
 

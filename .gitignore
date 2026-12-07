@@ -26,3 +26,5 @@ articles/*.pdf
 Thumbs.db
 .vscode/*
 !.vscode/settings.json
+# Fichiers de reprise (points de sauvegarde par session/pli) : les résultats assemblés suffisent
+results/partial/

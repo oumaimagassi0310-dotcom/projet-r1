@@ -1,0 +1,66 @@
+14:26:11 j3_intra : 20 sessions, 0 déjà calculées (reprise), 20 à calculer
+14:36:18 j3_intra : session 1_1 terminée (1/20), 10.1 min écoulées, reste estimé ≈ 192 min
+14:39:57 j3_intra : session 2_1 terminée (2/20), 13.8 min écoulées, reste estimé ≈ 124 min
+15:05:42 j3_intra : session 1_3 terminée (3/20), 39.5 min écoulées, reste estimé ≈ 224 min
+15:05:42 j3_intra : session 1_2 terminée (4/20), 39.5 min écoulées, reste estimé ≈ 158 min
+15:13:13 j3_intra : session 3_1 terminée (5/20), 47.0 min écoulées, reste estimé ≈ 141 min
+15:14:02 j3_intra : session 2_2 terminée (6/20), 47.9 min écoulées, reste estimé ≈ 112 min
+15:14:46 j3_intra : session 3_2 terminée (7/20), 48.6 min écoulées, reste estimé ≈ 90 min
+15:21:31 j3_intra : session 4_2 terminée (8/20), 55.3 min écoulées, reste estimé ≈ 83 min
+15:22:15 j3_intra : session 2_3 terminée (9/20), 56.1 min écoulées, reste estimé ≈ 69 min
+15:23:42 j3_intra : session 4_1 terminée (10/20), 57.5 min écoulées, reste estimé ≈ 58 min
+15:25:27 j3_intra : session 3_3 terminée (11/20), 59.3 min écoulées, reste estimé ≈ 48 min
+15:34:11 j3_intra : session 5_1 terminée (12/20), 68.0 min écoulées, reste estimé ≈ 45 min
+15:46:32 j3_intra : session 6_1 terminée (13/20), 80.4 min écoulées, reste estimé ≈ 43 min
+15:48:38 j3_intra : session 4_3 terminée (14/20), 82.4 min écoulées, reste estimé ≈ 35 min
+15:56:48 j3_intra : session 7_1 terminée (15/20), 90.6 min écoulées, reste estimé ≈ 30 min
+16:03:23 j3_intra : session 6_2 terminée (16/20), 97.2 min écoulées, reste estimé ≈ 24 min
+16:06:39 j3_intra : session 8_1 terminée (17/20), 100.5 min écoulées, reste estimé ≈ 18 min
+16:08:41 j3_intra : session 8_2 terminée (18/20), 102.5 min écoulées, reste estimé ≈ 11 min
+16:08:45 j3_intra : session 5_2 terminée (19/20), 102.6 min écoulées, reste estimé ≈ 5 min
+16:10:18 j3_intra : session 7_2 terminée (20/20), 104.1 min écoulées, reste estimé ≈ 0 min
+16:10:18 j3_intra : 20 unités assemblées -> results/j3_intra.csv
+                               test_bal_acc        test_acc       
+                                       mean    std     mean    std
+model  feature band  smoothing                                    
+linsvc dasm    gamma lds              0.509  0.164    0.510  0.166
+               total lds              0.530  0.111    0.531  0.102
+       de      alpha lds              0.488  0.089    0.477  0.092
+                     movavg           0.461  0.072    0.452  0.072
+                     none             0.378  0.020    0.382  0.028
+               beta  lds              0.510  0.130    0.493  0.129
+                     movavg           0.509  0.100    0.494  0.099
+                     none             0.486  0.081    0.474  0.078
+               delta lds              0.418  0.058    0.399  0.055
+                     movavg           0.408  0.054    0.394  0.052
+                     none             0.356  0.015    0.361  0.018
+               gamma lds              0.531  0.124    0.531  0.125
+                     movavg           0.511  0.136    0.512  0.134
+                     none             0.495  0.099    0.488  0.097
+               theta lds              0.430  0.060    0.418  0.056
+                     movavg           0.406  0.045    0.393  0.044
+                     none             0.360  0.013    0.361  0.015
+               total lds              0.571  0.115    0.566  0.121
+                     movavg           0.568  0.097    0.562  0.103
+                     none             0.500  0.093    0.490  0.089
+       es      alpha lds              0.458  0.064    0.455  0.062
+                     movavg           0.424  0.047    0.431  0.047
+                     none             0.369  0.011    0.396  0.027
+               beta  lds              0.494  0.140    0.496  0.144
+                     movavg           0.476  0.092    0.483  0.102
+                     none             0.451  0.082    0.457  0.075
+               delta lds              0.387  0.079    0.382  0.085
+                     movavg           0.379  0.044    0.377  0.048
+                     none             0.352  0.018    0.380  0.024
+               gamma lds              0.487  0.122    0.503  0.121
+                     movavg           0.475  0.111    0.497  0.116
+                     none             0.459  0.091    0.472  0.091
+               theta lds              0.407  0.076    0.401  0.070
+                     movavg           0.388  0.046    0.382  0.044
+                     none             0.350  0.010    0.372  0.021
+               total lds              0.529  0.113    0.529  0.116
+                     movavg           0.508  0.110    0.508  0.109
+                     none             0.463  0.079    0.471  0.069
+       rasm    gamma lds              0.474  0.165    0.480  0.165
+               total lds              0.530  0.090    0.528  0.083
+[temps] intra all: 6255.3 s
