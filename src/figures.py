@@ -107,7 +107,7 @@ def fig_bands():
 
 
 def fig_paired():
-    fig, axes = plt.subplots(1, 2, figsize=(8, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.5, 4.0), sharey=True)
     for ax, (name, title) in zip(axes, (("j3_intra", "Intra-séance (12/6 clips)"),
                                         ("j3_inter", "Inter-sujets (LeaveOneGroupOut)"))):
         df = load(name)
@@ -119,7 +119,6 @@ def fig_paired():
         for s, r in g.iterrows():
             up = r["de"] > r["es"]
             ax.plot([0, 1], [r["es"], r["de"]], color=COL["de"] if up else COL["ref"], lw=1.2, marker="o", ms=4)
-            ax.text(1.04, r["de"], f"S{s}", fontsize=7, va="center", color=TXT2)
         ax.plot([0, 1], [g["es"].mean(), g["de"].mean()], color=TXT, lw=2.4, marker="D", ms=6, label="moyenne")
         ax.set_xticks([0, 1], ["ES", "DE"])
         ax.set_xlim(-0.3, 1.3)
@@ -130,7 +129,8 @@ def fig_paired():
     axes[0].set_ylabel("Accuracy équilibrée (%)")
     axes[0].legend(loc="upper left")
     fig.suptitle("Comparaison appariée par sujet — toutes bandes, LDS (bleu : DE > ES ; gris : DE ≤ ES)",
-                 x=0.01, ha="left", fontsize=10)
+                 x=0.01, y=0.99, ha="left", fontsize=10)
+    fig.subplots_adjust(top=0.80)
     save(fig, "paired")
 
 

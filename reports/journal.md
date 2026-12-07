@@ -37,3 +37,14 @@ Chronologie des calculs, des décisions et des incidents. Les durées viennent d
 - **Commits** : « J3: intra-séance (tableau principal, figures, ecarts.md) », puis « J4a: faiblesse testée ».
   Avant chaque commit, on vérifie qu'aucun fichier de `results/partial/` ni de `data/` n'est ajouté (seul
   `data/README.md` est suivi).
+- **Pendant le calcul inter-sujets** : une nouvelle attente a été lancée en arrière-plan sur `results/j3_inter.csv`,
+  car on ne pouvait pas prouver que l'ancienne était active. Commits J3 intra (3935ea6) et J4a (a549437), sans
+  aucun fichier de `results/partial/` ni de `data/`. Brouillon de `reports/rapport.md` (sections 1 à 5 et 7 ;
+  inter-sujets, extension et annexe à compléter). Correction de « volant à pression » en « capteur de pression »
+  dans `relecture.md`.
+- **J3 inter-sujets terminé** à 23 h 35 (6 h 18 au total). ES toutes bandes : sans lissage 3 h 48, moyenne glissante
+  1 h 09, LDS 11 min. L'ancienne attente était en fait active ; les deux attentes se sont terminées normalement.
+  Résultat : DE 41,0 ± 5,3 % contre ES 35,2 ± 4,4 % (LDS, toutes bandes). D'après les prédictions sauvegardées, ES
+  prédit presque une seule classe. 1,7 % des ajustements ES (4,9 % des ajustements retenus) n'ont pas convergé ;
+  ils sont gardés tels quels et marqués `converged = False`. Figure `paired.png` refaite (titres et étiquettes des
+  sujets qui se chevauchaient). Section 5 de `ecarts.md` et section 4.3 du rapport rédigées. Commit « J3: inter-sujets ».

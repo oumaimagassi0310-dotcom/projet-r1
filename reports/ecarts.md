@@ -91,4 +91,40 @@ principal reste donc l'**accuracy équilibrée**, comme le prévoit le protocole
 
 ## 5. Inter-sujets (exploratoire)
 
-*(complété à la fin du calcul inter-sujets)*
+L'article n'a pas d'analyse inter-sujets ; celle-ci est exploratoire (`protocole.md` §6.2). Découpage
+`LeaveOneGroupOut` sur les 8 sujets, SVM linéaire, C ∈ {0,001 ; 0,01 ; 0,1 ; 1} par validation interne groupée par
+sujet, apprentissage sur une fenêtre sur 2 (`results/j3_inter.csv`, `results/tables/table_de_vs_es.md`, panneau de
+droite de `figures/paired.png`).
+
+| Toutes bandes | DE | ES | DE − ES (points) | IC 95 % | Sujets DE > ES | p (Holm) |
+|---|---|---|---|---|---|---|
+| Sans lissage | 41,8 ± 6,1 | 33,4 ± 0,1 | +8,4 | [4,7 ; 12,6] | 7/8 | 0,016 (0,047) |
+| Moyenne glissante | 42,0 ± 6,6 | 34,7 ± 2,8 | +7,3 | [3,6 ; 10,8] | 7/8 | 0,023 (0,094) |
+| LDS | 41,0 ± 5,3 | 35,2 ± 4,4 | +5,8 | [3,4 ; 8,1] | 8/8 | 0,008 (0,047) |
+
+Accuracy équilibrée, %, moyenne ± écart-type sur 8 sujets, hasard 33,3 %.
+
+**Lecture.**
+- D'un sujet à l'autre, **les deux features se généralisent mal**. DE reste à 41–42 %, soit 8 points au-dessus du
+  hasard, contre 57 % en intra-séance.
+- **ES est au niveau du hasard dans toutes les configurations** (33,1 à 35,2 %). Les prédictions sauvegardées
+  (`results/preds_j3_inter.npz`) montrent que, sans lissage, le modèle ES prédit presque toujours **une seule
+  classe** : de 90 à 100 % des fenêtres de test selon le sujet. Avec le LDS, c'est encore plus de 80 % des fenêtres
+  pour 6 sujets sur 8. Son accuracy (≈ 40,6 %) est d'ailleurs exactement celle du classifieur majoritaire. DE
+  produit des prédictions plus variées.
+- L'écart DE − ES est donc **positif et souvent significatif** (8 sujets sur 8 avec le LDS), mais il ne traduit pas
+  une bonne performance de DE. Il vient surtout de **l'effondrement d'ES**. Explication probable : ES est une
+  puissance linéaire dont l'échelle varie beaucoup d'un sujet à l'autre (impédance, morphologie) et qui a une queue
+  très lourde. Un `StandardScaler` appris sur les 7 sujets d'apprentissage ne corrige ni l'un ni l'autre. Le
+  logarithme de DE réduit ces deux problèmes ; l'extension J4b teste ce mécanisme.
+- En accuracy simple, l'écart disparaît (de −4,2 à +2,5 points, rien de significatif), car le classifieur constant
+  d'ES obtient déjà 40,6 %. C'est un exemple concret de l'intérêt de l'accuracy équilibrée.
+- **Temps de calcul** : ES toutes bandes sans lissage a pris 3 h 48 sur 4 cœurs, contre 10 min pour DE. Pour C = 1,
+  le SVM linéaire ne converge pas en 10 000 itérations sur ES brute. Ces ajustements non convergés sont marqués
+  `converged = False` dans `results/j3_inter.csv`. Ils ont été gardés tels quels, sans changer la grille, pour que
+  DE et ES soient réglés de la même façon.
+
+**Limites propres à l'inter-sujets.** Tous les sujets ont vu les mêmes films dans le même ordre : un modèle
+inter-sujets peut reconnaître le film plutôt que l'émotion, ce qui le rendrait optimiste. Ici, les scores sont
+bas, donc ce biais ne change pas la conclusion. L'apprentissage sur une fenêtre sur 2 et la grille sans C = 10 sont
+des simplifications fixées avant les calculs, pour une question de temps.
