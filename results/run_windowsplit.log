@@ -1,0 +1,30 @@
+16:10:25 j4a_windowsplit : 20 sessions, 0 déjà calculées (reprise), 20 à calculer
+16:19:27 j4a_windowsplit : session 2_1 terminée (1/20), 9.0 min écoulées, reste estimé ≈ 172 min
+16:19:28 j4a_windowsplit : session 1_1 terminée (2/20), 9.0 min écoulées, reste estimé ≈ 81 min
+16:34:46 j4a_windowsplit : session 1_2 terminée (3/20), 24.3 min écoulées, reste estimé ≈ 138 min
+16:38:00 j4a_windowsplit : session 1_3 terminée (4/20), 27.6 min écoulées, reste estimé ≈ 110 min
+16:41:25 j4a_windowsplit : session 3_1 terminée (5/20), 31.0 min écoulées, reste estimé ≈ 93 min
+16:41:35 j4a_windowsplit : session 2_2 terminée (6/20), 31.2 min écoulées, reste estimé ≈ 73 min
+16:42:08 j4a_windowsplit : session 3_2 terminée (7/20), 31.7 min écoulées, reste estimé ≈ 59 min
+16:44:04 j4a_windowsplit : session 4_2 terminée (8/20), 33.7 min écoulées, reste estimé ≈ 50 min
+16:45:02 j4a_windowsplit : session 2_3 terminée (9/20), 34.6 min écoulées, reste estimé ≈ 42 min
+16:45:12 j4a_windowsplit : session 4_1 terminée (10/20), 34.8 min écoulées, reste estimé ≈ 35 min
+16:48:53 j4a_windowsplit : session 3_3 terminée (11/20), 38.5 min écoulées, reste estimé ≈ 31 min
+16:51:36 j4a_windowsplit : session 4_3 terminée (12/20), 41.2 min écoulées, reste estimé ≈ 27 min
+16:54:34 j4a_windowsplit : session 5_1 terminée (13/20), 44.1 min écoulées, reste estimé ≈ 24 min
+17:07:05 j4a_windowsplit : session 7_1 terminée (14/20), 56.7 min écoulées, reste estimé ≈ 24 min
+17:09:17 j4a_windowsplit : session 6_1 terminée (15/20), 58.9 min écoulées, reste estimé ≈ 20 min
+17:09:49 j4a_windowsplit : session 5_2 terminée (16/20), 59.4 min écoulées, reste estimé ≈ 15 min
+17:12:45 j4a_windowsplit : session 8_2 terminée (17/20), 62.3 min écoulées, reste estimé ≈ 11 min
+17:14:41 j4a_windowsplit : session 6_2 terminée (18/20), 64.3 min écoulées, reste estimé ≈ 7 min
+17:16:29 j4a_windowsplit : session 8_1 terminée (19/20), 66.1 min écoulées, reste estimé ≈ 3 min
+17:16:57 j4a_windowsplit : session 7_2 terminée (20/20), 66.5 min écoulées, reste estimé ≈ 0 min
+[temps] windowsplit all: 3992.4 s
+17:16:58 j4a_windowsplit : 20 unités assemblées -> results/j4a_windowsplit.csv
+                               test_bal_acc        test_acc       
+                                       mean    std     mean    std
+model  feature band  smoothing                                    
+linsvc de      total lds              1.000  0.000    1.000  0.000
+                     none             0.764  0.045    0.769  0.041
+       es      total lds              0.970  0.065    0.973  0.059
+                     none             0.640  0.079    0.655  0.069
