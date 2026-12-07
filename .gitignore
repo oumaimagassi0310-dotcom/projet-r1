@@ -15,6 +15,11 @@ data/*
 *.fif
 *.h5
 *.pkl
+data/interim/
+__MACOSX/
+
+# Articles (droits d'auteur : ne pas redistribuer)
+articles/*.pdf
 
 # Système & VS Code
 .DS_Store

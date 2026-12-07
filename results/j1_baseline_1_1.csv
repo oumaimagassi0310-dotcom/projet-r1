@@ -1,0 +1,4 @@
+session,modele,feature,lissage,n_train,n_test,accuracy,balanced_accuracy,t_fit_s,t_predict_s,seed
+1_1,majoritaire,DE_fournie_deja_lissee,deja_lisse_par_auteurs,2410,1100,0.4290909090909091,0.3333333333333333,0.007540400023572147,0.00048149999929592013,0
+1_1,linsvc_defaut_scaled,DE_fournie_deja_lissee,deja_lisse_par_auteurs,2410,1100,0.5209090909090909,0.48870056497175146,0.1350578999845311,0.006857900007162243,0
+1_1,linsvc_defaut_brut,DE_fournie_deja_lissee,deja_lisse_par_auteurs,2410,1100,0.40545454545454546,0.34734959427666007,0.1895494000054896,0.0013657999807037413,0
