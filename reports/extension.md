@@ -82,4 +82,76 @@ présentées comme exploratoires.
 
 ## Résultats
 
-*(ajoutés après les calculs)*
+*Ajoutés le 2026-12-08 après les calculs. Les sections 1 à 6 ci-dessus n'ont pas été modifiées.*
+
+Calcul : `src/extension.py` (intra-séance : 56 min, 20 sessions × 21 configurations ; inter-sujets : 34 min).
+Résultats bruts : `results/j4b_extension.csv` et `preds_j4b_extension_*.npz`. Tableau : `results/tables/j4b_extension.md`.
+Figure : `figures/extension.png`. Contrôles :
+- l'assertion « mêmes fenêtres de test pour ES, log(ES), DE » est passée dans les 20 sessions ;
+- les scores ES et DE recalculés sont **identiques** à ceux de J3 (même calcul déterministe).
+
+### Analyse principale (intra-séance, toutes bandes, LDS, accuracy équilibrée, n = 8)
+
+| ES | log(ES) | DE |
+|---|---|---|
+| 52,9 ± 11,3 | 56,5 ± 13,3 | 57,1 ± 11,5 |
+
+| Différence | Moyenne (points) | IC 95 % | Sujets > 0 | p (Wilcoxon) |
+|---|---|---|---|---|
+| Δ_log = log(ES) − ES | **+3,5** | [−1,0 ; 7,7] | 7/8 | 0,11 |
+| Δ_reste = DE − log(ES) | **+0,6** | [−2,1 ; 3,3] | 4/8 | 0,74 |
+
+**Verdict selon la règle pré-enregistrée : NON CONCLUANT.**
+- La condition « soutenue » exige Δ_log > 0 avec p < 0,05. Ici p = 0,11 ; la condition n'est donc pas remplie.
+- « Réfutée, le logarithme n'aide pas » exige une moyenne de Δ_log inférieure à 2 points. Elle est de 3,5 ; ce
+  verdict ne s'applique donc pas non plus.
+- « Réfutée, DE apporte plus que le logarithme » exige Δ_reste > 2 points. Il est de 0,6 ; ce verdict ne s'applique
+  pas.
+
+### Lecture (descriptive, au-delà de la règle)
+- **Une moitié de l'hypothèse tient : DE ≈ log(ES).** Δ_reste vaut +0,6 point, avec un IC étroit [−2,1 ; 3,3],
+  entièrement dans la marge pré-enregistrée de ±5 points, et sa moyenne est sous le seuil de 2 points. Avec ce
+  modèle et ces données, DE (variance du signal filtré) et log(ES) (TFCT) classent pareil, alors qu'ils sont calculés
+  par deux estimateurs différents. C'est cohérent avec l'affirmation de l'article : « DE est équivalente au logarithme
+  de ES dans une bande donnée ».
+- **L'autre moitié n'est pas démontrée : le logarithme améliore ES** de 3,5 points en moyenne, chez 7 sujets sur 8,
+  mais sans signification avec n = 8. C'est le même ordre de grandeur, avec la même incertitude, que l'écart DE − ES
+  de J3 (+4,1 points, p = 0,20). Autrement dit, **tout l'avantage de DE sur ES se retrouve entre ES et log(ES)**,
+  mais cet avantage n'est lui-même pas significatif en intra-séance.
+
+### Analyses secondaires (exploratoires, la règle n'y est appliquée qu'à titre indicatif)
+
+| Configuration | ES | log(ES) | DE | Δ_log | Δ_reste | Verdict indicatif |
+|---|---|---|---|---|---|---|
+| Intra, toutes bandes, sans lissage | 46,3 | 49,2 | 50,0 | +2,9 (p = 0,20) | +0,8 [0,0 ; 1,5] | non concluant |
+| Intra, δ, LDS | 38,7 | 41,7 | 41,8 | +3,0 (p = 0,016) | 0,0 | soutenue |
+| Intra, θ, LDS | 40,7 | 42,0 | 43,0 | +1,4 | +1,0 | le log n'aide pas |
+| Intra, α, LDS | 45,8 | 46,8 | 48,8 | +1,1 | +2,0 | le log n'aide pas |
+| Intra, β, LDS | 49,4 | 53,3 | 51,0 | +3,9 | −2,3 | non concluant |
+| Intra, γ, LDS | 48,7 | 54,8 | 53,1 | +6,1 (p = 0,11) | −1,6 | non concluant |
+| **Inter-sujets, toutes bandes, LDS** | **35,2** | **41,2** | **41,0** | **+6,0 [2,5 ; 10,7], p = 0,016, 7/8** | **−0,3 [−4,1 ; 2,8]** | **soutenue** |
+
+- **Inter-sujets** : c'est là que le logarithme compte le plus. ES seule s'effondre au niveau du hasard (un
+  classifieur presque constant, voir `ecarts.md` §5). log(ES) remonte exactement au niveau de DE (41,2 contre
+  41,0 %). Le mécanisme proposé au §1 (queue lourde et différences d'échelle qu'un `StandardScaler` ne corrige pas)
+  explique bien ce cas.
+- **Par bande**, Δ_reste reste entre −2,3 et +2,0 points. Dans β et γ, log(ES) fait même un peu mieux que DE.
+  Aucune bande ne montre un avantage propre à DE.
+- Ces analyses étant exploratoires et non corrigées pour les comparaisons multiples, elles ne changent pas le
+  verdict principal.
+
+### Conclusion de l'extension
+Le verdict pré-enregistré est **non concluant**. Mais les données ne contredisent aucune des deux moitiés de
+l'hypothèse :
+- **DE et log(ES) sont interchangeables** dans toutes les configurations testées (Δ_reste entre −2,3 et +2,0
+  points) ;
+- **le gain de DE sur ES passe en entier par le logarithme**. Ce gain n'est significatif qu'en inter-sujets (où ES
+  brute échoue), pas en intra-séance avec 8 sujets.
+
+En pratique, la « supériorité de DE » rapportée par l'article s'explique au moins en partie par une transformation
+logarithmique qu'on peut appliquer à ES. Ce n'est probablement pas une propriété de l'entropie elle-même.
+
+**Incident** : une première version de `figures/extension.png` mélangeait les plis inter-sujets avec les sessions
+intra-séance dans la moyenne par sujet. Les barres LDS étaient donc trop basses d'environ 5 points. Le tableau et le
+verdict n'étaient pas touchés, car ils séparent les découpages. La figure est corrigée : elle filtre `split ==
+"intra"` (`reports/journal.md`).

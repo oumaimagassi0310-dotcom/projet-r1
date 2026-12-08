@@ -48,3 +48,15 @@ Chronologie des calculs, des décisions et des incidents. Les durées viennent d
   prédit presque une seule classe. 1,7 % des ajustements ES (4,9 % des ajustements retenus) n'ont pas convergé ;
   ils sont gardés tels quels et marqués `converged = False`. Figure `paired.png` refaite (titres et étiquettes des
   sujets qui se chevauchaient). Section 5 de `ecarts.md` et section 4.3 du rapport rédigées. Commit « J3: inter-sujets ».
+- **J4b, calcul de l'extension** lancé le 2026-12-07 à 23 h 36 (`results/run_extension.log`).
+- **Contrôle J5 (régénération)** : `analysis.py`, `faiblesse.py` et `figures.py all` régénèrent tous les tableaux et les
+  6 figures en 22 s depuis `results/`, sans réentraînement. `git status` ne montre aucune différence : les fichiers
+  sont identiques octet pour octet.
+- **J4b terminé** le 2026-12-08 à 1 h 06 (intra 56 min, inter 34 min ; aucun pli au-delà de 2 h). Les scores ES et
+  DE recalculés sont identiques à ceux de J3. Verdict pré-enregistré sur l'analyse principale : **non concluant**
+  (Δ_log = +3,5 points, p = 0,11 ; Δ_reste = +0,6 point, IC [−2,1 ; 3,3]). En inter-sujets (exploratoire), log(ES)
+  rattrape DE.
+  **Incident** : la première version de `figures/extension.png` moyennait les plis inter-sujets avec les sessions
+  intra-séance. Ce défaut a été repéré en comparant la figure au tableau, et la figure est corrigée (filtre
+  `split == "intra"`). Le tableau et le verdict n'étaient pas touchés. Résultats ajoutés à `extension.md` sans
+  modifier le pré-enregistrement. Commit « J4b ».

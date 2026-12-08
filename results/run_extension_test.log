@@ -1,0 +1,51 @@
+16:11:53 j4b_extension_intra_test_1_1 : 1 sessions, 0 déjà calculées (reprise), 1 à calculer
+16:17:49 j4b_extension_intra_test_1_1 : session 1_1 terminée (1/1), 5.9 min écoulées, reste estimé ≈ 0 min
+16:17:49 j4b_extension_intra_test_1_1 : 1 unités assemblées -> results/j4b_extension_intra_test_1_1.csv
+                               test_bal_acc     test_acc    
+                                       mean std     mean std
+model  feature band  smoothing                              
+linsvc de      alpha lds              0.427 NaN    0.446 NaN
+               beta  lds              0.497 NaN    0.538 NaN
+               delta lds              0.313 NaN    0.302 NaN
+               gamma lds              0.529 NaN    0.605 NaN
+               theta lds              0.420 NaN    0.412 NaN
+               total lds              0.593 NaN    0.665 NaN
+                     none             0.468 NaN    0.525 NaN
+       es      alpha lds              0.478 NaN    0.501 NaN
+               beta  lds              0.347 NaN    0.357 NaN
+               delta lds              0.324 NaN    0.317 NaN
+               gamma lds              0.506 NaN    0.585 NaN
+               theta lds              0.396 NaN    0.375 NaN
+               total lds              0.452 NaN    0.485 NaN
+                     none             0.449 NaN    0.516 NaN
+       loges   alpha lds              0.429 NaN    0.462 NaN
+               beta  lds              0.497 NaN    0.546 NaN
+               delta lds              0.282 NaN    0.281 NaN
+               gamma lds              0.523 NaN    0.600 NaN
+               theta lds              0.401 NaN    0.388 NaN
+               total lds              0.529 NaN    0.598 NaN
+                     none             0.446 NaN    0.508 NaN
+[temps] j4b_intra 1_1: 357.0 s
+                                mean  std
+split feature band  smoothing            
+intra de      alpha lds        0.427  NaN
+              beta  lds        0.497  NaN
+              delta lds        0.313  NaN
+              gamma lds        0.529  NaN
+              theta lds        0.420  NaN
+              total lds        0.593  NaN
+                    none       0.468  NaN
+      es      alpha lds        0.478  NaN
+              beta  lds        0.347  NaN
+              delta lds        0.324  NaN
+              gamma lds        0.506  NaN
+              theta lds        0.396  NaN
+              total lds        0.452  NaN
+                    none       0.449  NaN
+      loges   alpha lds        0.429  NaN
+              beta  lds        0.497  NaN
+              delta lds        0.282  NaN
+              gamma lds        0.523  NaN
+              theta lds        0.401  NaN
+              total lds        0.529  NaN
+                    none       0.446  NaN

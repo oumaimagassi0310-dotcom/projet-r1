@@ -217,7 +217,9 @@ def fig_extension():
         return
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True)
     for ax, sm, title in zip(axes, ["lds", "none"], ["LDS (analyse principale)", "Sans lissage"]):
-        ps = per_subject(df[(df.smoothing == sm) & (df.band == "total")])
+        # intra-séance seulement : le fichier contient aussi les plis inter-sujets (session « all »), qu'il ne faut pas
+        # moyenner avec les sessions d'un sujet
+        ps = per_subject(df[(df.split == "intra") & (df.smoothing == sm) & (df.band == "total")])
         for i, feat in enumerate(["es", "loges", "de"]):
             dots_bars(ax, i, ps[ps.feature == feat].test_bal_acc, COL[feat], None, width=0.5)
         g = 100 * ps.pivot(index="subject", columns="feature", values="test_bal_acc")
@@ -229,7 +231,8 @@ def fig_extension():
         ax.set_title(title, loc="left", fontsize=10)
     axes[0].set_ylabel("Accuracy équilibrée (%)")
     fig.suptitle("Extension — l'avantage de DE vient-il du logarithme ? (intra-séance, toutes bandes, 8 sujets)",
-                 x=0.01, ha="left", fontsize=10)
+                 x=0.01, y=0.99, ha="left", fontsize=10)
+    fig.subplots_adjust(top=0.82)
     save(fig, "extension")
 
 

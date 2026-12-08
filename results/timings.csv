@@ -84,3 +84,8 @@ j3_inter,es|gamma|lds,61.82,2026-12-07 18:27:31
 j3_inter,es|total|none,13678.58,2026-12-07 22:15:30
 j3_inter,es|total|movavg,4125.65,2026-12-07 23:24:15
 j3_inter,es|total|lds,636.05,2026-12-07 23:34:51
+j4b_intra,all,3331.04,2026-12-08 00:31:53
+j4b_extension_inter,es|total|lds,633.08,2026-12-08 00:42:28
+j4b_extension_inter,loges|total|lds,695.69,2026-12-08 00:54:04
+j4b_extension_inter,de|total|lds,714.97,2026-12-08 01:05:59
+j4b_inter,all,2046.29,2026-12-08 01:05:59
