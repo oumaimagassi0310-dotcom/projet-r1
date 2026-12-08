@@ -45,7 +45,7 @@ Toutes les commandes ci-dessous se lancent **depuis la racine du dépôt** avec 
 | Extension | `.venv\Scripts\python src\figures.py extension` |
 | Notebook d'exploration (EDA) | `.venv\Scripts\python notebooks\build_eda.py` (lit `data/interim/`, donc les données) |
 
-## Tout relancer depuis les données brutes (≈ 12 h 30 mesurées sur un i5-1155G7 à 4 cœurs)
+## Tout relancer depuis les données brutes (≈ 12 h mesurées sur un i5-1155G7 à 4 cœurs)
 
 ```powershell
 .venv\Scripts\python src\run_all.py                  # tout, depuis les .cnt
