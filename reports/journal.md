@@ -60,3 +60,12 @@ Chronologie des calculs, des décisions et des incidents. Les durées viennent d
   intra-séance. Ce défaut a été repéré en comparant la figure au tableau, et la figure est corrigée (filtre
   `split == "intra"`). Le tableau et le verdict n'étaient pas touchés. Résultats ajoutés à `extension.md` sans
   modifier le pré-enregistrement. Commit « J4b ».
+- **J5** (2026-12-08) : `requirements.txt` vérifié avec `pip freeze` (identique). Dans le README, durées corrigées
+  d'après `results/timings.csv` (≈ 12 h 30 au total, et non ≈ 3 h), reprise via `results/partial/` documentée, et
+  commande du notebook ajoutée. Dans `data/README.md`, une taille non vérifiée (« 80 Go ») est remplacée par la
+  taille mesurée (≈ 24 Go d'EEG brut). Toutes les commandes du README ont été testées dans PowerShell : 4 commandes
+  de tableaux et 7 de figures en 28 s, avec des sorties identiques octet pour octet. `reports/rapport.md` est
+  complet (≈ 4 000 mots, plan de la consigne). La relecture croisée par un autre groupe reste à faire : la grille
+  est prête. Incidents d'écriture : des antislashs de commandes Windows ont été interprétés comme des caractères de
+  contrôle lors de deux modifications par script (README, rapport). C'est corrigé et vérifié : plus aucun caractère
+  de contrôle. Commit « J5 ».
