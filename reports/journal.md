@@ -38,7 +38,7 @@ Chronologie des calculs, des décisions et des incidents. Les durées viennent d
   Avant chaque commit, on vérifie qu'aucun fichier de `results/partial/` ni de `data/` n'est ajouté (seul
   `data/README.md` est suivi).
 - **Pendant le calcul inter-sujets** : une nouvelle attente a été lancée en arrière-plan sur `results/j3_inter.csv`,
-  car on ne pouvait pas prouver que l'ancienne était active. Commits J3 intra (3935ea6) et J4a (a549437), sans
+  car on ne pouvait pas prouver que l'ancienne était active. Commits J3 intra (95e5923) et J4a (cc3d598), sans
   aucun fichier de `results/partial/` ni de `data/`. Brouillon de `reports/rapport.md` (sections 1 à 5 et 7 ;
   inter-sujets, extension et annexe à compléter). Correction de « volant à pression » en « capteur de pression »
   dans `relecture.md`.
@@ -69,3 +69,9 @@ Chronologie des calculs, des décisions et des incidents. Les durées viennent d
   est prête. Incidents d'écriture : des antislashs de commandes Windows ont été interprétés comme des caractères de
   contrôle lors de deux modifications par script (README, rapport). C'est corrigé et vérifié : plus aucun caractère
   de contrôle. Commit « J5 ».
+
+## 2026-12-08
+
+- **Nettoyage de l'historique** : les lignes « Co-Authored-By » ont été retirées des messages de commit de `main`
+  (`git filter-branch --msg-filter`). Contenu des fichiers, auteurs et dates sont inchangés : `git diff` entre
+  l'ancienne et la nouvelle branche est vide. Les identifiants de commit cités dans ce journal ont été mis à jour.
