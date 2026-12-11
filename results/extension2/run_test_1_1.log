@@ -1,0 +1,26 @@
+16:33:22 extension2_intra_test_1_1 : 1 sessions, 0 déjà calculées (reprise), 1 à calculer
+Traceback (most recent call last):
+  File "C:\Users\oumai\Desktop\Projet_R1\src\extension2.py", line 338, in <module>
+    compute(None if a.sessions == "all" else a.sessions.split(","))
+  File "C:\Users\oumai\Desktop\Projet_R1\src\extension2.py", line 191, in compute
+    run_units("extension2_intra" + suffix, tasks, label="session")
+  File "C:\Users\oumai\Desktop\Projet_R1\src\experiments.py", line 180, in run_units
+    log(f"{name} : {label} {key} terminée ({n_skip + i}/{n_tot}), {el / 60:.1f} min écoulées, "
+  File "C:\Users\oumai\Desktop\Projet_R1\src\experiments.py", line 147, in log
+    print(f"{time.strftime('%H:%M:%S')} {msg}", flush=True)
+  File "C:\Users\oumai\anaconda3\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2248' in position 96: character maps to <undefined>
+16:35:50 extension2_intra_test_1_1 : 1 sessions, 1 dÃ©jÃ  calculÃ©es (reprise), 0 Ã  calculer
+16:35:50 [temps] extension2_intra 1_1: 0.0 min
+16:35:50 intra_test_1_1 : 1 unitÃ©s assemblÃ©es -> results/extension2/intra_test_1_1.csv
+               mean  std
+split feature           
+intra de       59.3  NaN
+      es       45.2  NaN
+      es2      34.9  NaN
+      expz     35.8  NaN
+      loges    52.9  NaN
+      rank     52.1  NaN
+      sqrtes   53.8  NaN
