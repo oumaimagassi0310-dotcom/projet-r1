@@ -75,3 +75,56 @@ Chronologie des calculs, des décisions et des incidents. Les durées viennent d
 - **Nettoyage de l'historique** : les lignes « Co-Authored-By » ont été retirées des messages de commit de `main`
   (`git filter-branch --msg-filter`). Contenu des fichiers, auteurs et dates sont inchangés : `git diff` entre
   l'ancienne et la nouvelle branche est vide. Les identifiants de commit cités dans ce journal ont été mis à jour.
+
+## 2026-12-11 — Extension 2 (fonctions de ES)
+
+- **Git** : tag annoté `v1-rendu` (« Version rendue ») sur `82097d9`, poussé. Tout le travail se fait sur la branche
+  `extension2-fonctions-es` ; `main` n'est pas modifiée.
+- **Pré-enregistrement** : `reports/extension2.md` commité seul et poussé (`49d1c9d`) avant tout calcul. Il fixe
+  7 features, la configuration toutes bandes + LDS, un test de tendance et une règle soutenue / contredite / non
+  concluante.
+  Deux choix de protocole y sont fixés :
+  - √ES et ES² sont calculés avant le LDS, comme log(ES) ;
+  - exp et rangs sont appris sur le train, donc faits dans le `Pipeline`, après le LDS.
+- **Code** : `src/extension2.py` (nouveau fichier). Il importe `build_X`, `smooth`, `intra_split`, `run_units`,
+  `per_subject`, `paired` et `holm`, sans modifier l'ancien code. Ses temps sont écrits dans
+  `results/extension2/timings.csv`, pour ne pas toucher à `results/timings.csv`.
+  Il vérifie par assertions que train et test sont disjoints (clips en intra, sujets en inter), ainsi que les
+  plis internes.
+- **Test sur 1_1** : 2 min 19 s pour 7 features. ES, log(ES) et DE redonnent exactement les scores de l'extension 1,
+  pour chaque C (écart 0,0), avec les mêmes fenêtres de test. Tout converge.
+  Incident : le premier lancement a planté à l'affichage. Le caractère « ≈ » ne passe pas dans une sortie
+  redirigée en cp1252. Le calcul était sauvegardé et la relance avec `PYTHONIOENCODING=utf-8` l'a repris.
+- **Estimation du temps total** :
+  - intra-séance : ≈ 25 min (20 sessions sur 4 cœurs, avec le même ralentissement en parallèle que l'extension 1) ;
+  - inter-sujets : ≈ 80 min (11 min par feature dans l'extension 1, × 7), plus si ES² converge mal ;
+  - total : ≈ 1 h 45 à 2 h.
+- **Calcul complet lancé à 16 h 36, puis arrêté à la demande** peu après 16 h 39. À l'arrêt, 1 session intra
+  sur 20 (1_1) était terminée et sauvegardée dans `results/partial/extension2_intra/`. Aucun fichier partiel n'est
+  resté à moitié écrit, et aucun processus Python ne tourne encore. Rien n'a été supprimé. La relance reprendra
+  à la session suivante.
+- **Relance** le 2026-12-11 à la demande. La session 1_1 est reprise depuis `results/partial/`, et la suite du log
+  est ajoutée à `results/extension2/run.log`.
+- **Calculs terminés** le 2026-12-11 à 22 h 51, sans erreur.
+  - Intra-séance : ≈ 28 min (3,3 min avant l'arrêt, 24,9 min après la relance).
+  - Inter-sujets : 2 h 39, dont exp(z) 74,5 min, √ES 24,4, ES 18,0, DE 13,0, rangs 12,4, log(ES) 11,2 et ES² 4,4.
+  - Total : ≈ 3 h 10. L'estimation de départ (1 h 45 à 2 h) était trop basse, surtout à cause de exp(z) en
+    inter-sujets. Aucun pli n'a dépassé 2 h.
+- **Contrôle de cohérence** : ES, log(ES) et DE retrouvent exactement les scores de l'extension 1 (intra
+  52,9 / 56,5 / 57,1 % ; inter 35,2 / 41,2 / 41,0 %). Toutes les assertions anti-fuite sont passées.
+  Convergence : un seul modèle retenu n'a pas convergé (exp(z), session 1_2, C = 10). Il est gardé et marqué.
+- **Verdict selon la règle pré-enregistrée** :
+  - intra-séance : **non concluante**. La tendance est significative (ρ = +0,61, p = 0,031), il n'y a aucun
+    résultat contraire et log(ES), DE et rangs sont à ±0,6 point. Mais aucune feature compressive ne bat ES après
+    Holm (meilleur p_Holm 0,44).
+  - inter-sujets (indicatif) : **soutenue**.
+- **Figure** `figures/extension2.png`. Les couleurs ES, log(ES) et DE sont conservées, et les 4 nouvelles features
+  sont en gris foncé, identifiées sur l'axe. Une palette à 7 couleurs échouait au contrôle de lisibilité, parce que
+  l'orange de ES et le jaune se confondaient. Première version : l'étiquette « hasard » débordait sur le panneau
+  voisin ; c'est corrigé.
+- **Rédaction** :
+  - `extension2.md` n'est pas modifié depuis le pré-enregistrement : les résultats sont dans
+    `reports/extension2_resultats.md`. Le protocole a été suivi sans écart, donc il n'y a pas de section
+    « Écarts ».
+  - Section 6 bis ajoutée à `rapport.md`, et README complété (commandes, durées mesurées).
+  - Les commandes `--analyse` (3,3 s) et `--figure` (4,8 s) régénèrent des fichiers identiques octet pour octet.
