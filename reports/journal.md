@@ -75,3 +75,27 @@ Chronologie des calculs, des décisions et des incidents. Les durées viennent d
 - **Nettoyage de l'historique** : les lignes « Co-Authored-By » ont été retirées des messages de commit de `main`
   (`git filter-branch --msg-filter`). Contenu des fichiers, auteurs et dates sont inchangés : `git diff` entre
   l'ancienne et la nouvelle branche est vide. Les identifiants de commit cités dans ce journal ont été mis à jour.
+
+## 2026-12-11 — Extension 2 (fonctions de ES)
+
+- **Git** : tag annoté `v1-rendu` (« Version rendue ») sur `82097d9`, poussé. Tout le travail se fait sur la branche
+  `extension2-fonctions-es` ; `main` n'est pas modifiée.
+- **Pré-enregistrement** : `reports/extension2.md` commité seul et poussé (`49d1c9d`) avant tout calcul. Il fixe
+  7 features, la configuration toutes bandes + LDS, un test de tendance et une règle soutenue / contredite / non
+  concluante.
+  Deux choix de protocole y sont fixés :
+  - √ES et ES² sont calculés avant le LDS, comme log(ES) ;
+  - exp et rangs sont appris sur le train, donc faits dans le `Pipeline`, après le LDS.
+- **Code** : `src/extension2.py` (nouveau fichier). Il importe `build_X`, `smooth`, `intra_split`, `run_units`,
+  `per_subject`, `paired` et `holm`, sans modifier l'ancien code. Ses temps sont écrits dans
+  `results/extension2/timings.csv`, pour ne pas toucher à `results/timings.csv`.
+  Il vérifie par assertions que train et test sont disjoints (clips en intra, sujets en inter), ainsi que les
+  plis internes.
+- **Test sur 1_1** : 2 min 19 s pour 7 features. ES, log(ES) et DE redonnent exactement les scores de l'extension 1,
+  pour chaque C (écart 0,0), avec les mêmes fenêtres de test. Tout converge.
+  Incident : le premier lancement a planté à l'affichage. Le caractère « ≈ » ne passe pas dans une sortie
+  redirigée en cp1252. Le calcul était sauvegardé et la relance avec `PYTHONIOENCODING=utf-8` l'a repris.
+- **Estimation du temps total** :
+  - intra-séance : ≈ 25 min (20 sessions sur 4 cœurs, avec le même ralentissement en parallèle que l'extension 1) ;
+  - inter-sujets : ≈ 80 min (11 min par feature dans l'extension 1, × 7), plus si ES² converge mal ;
+  - total : ≈ 1 h 45 à 2 h.
