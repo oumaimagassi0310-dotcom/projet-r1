@@ -251,6 +251,52 @@ conclusion fixée à l'avance** : « soutenue » si Δ_log > 0 avec p < 0,05 **e
 appliquer à ES. Ce n'est probablement pas une propriété de l'entropie. Ce résultat est prudent : n = 8, et le verdict
 principal est non concluant.
 
+## 6 bis. Extension 2 : le gain de DE vient-il de la compression des grandes valeurs ?
+
+**Hypothèse** (`reports/extension2.md`, commité et poussé avant tout calcul) : si le logarithme aide parce qu'il
+**comprime les grandes valeurs** d'une ES à queue lourde, la performance doit croître avec la compression. L'ordre
+prédit est : exp(z) < ES² < ES < √ES < log(ES) ≈ DE ≈ rangs. exp(z) est l'exponentielle du z-score de ES, écrêté à
+[−5 ; 5]. Les rangs viennent d'un `QuantileTransformer` à sortie uniforme.
+
+**Protocole** : celui de l'analyse principale (toutes bandes, LDS, `StandardScaler` + `LinearSVC`, C par validation
+interne groupée), en intra-séance et en inter-sujets. Le z-score, l'écrêtage et les quantiles sont dans le
+`Pipeline`, donc ajustés sur le train seulement. Des assertions vérifient que train et test sont disjoints.
+
+**Statistiques** :
+- Wilcoxon apparié de chaque feature contre ES, avec correction de Holm sur 6 comparaisons ;
+- un test de tendance : ρ de Spearman par sujet entre le niveau de compression et le score ;
+- une règle soutenue / contredite / non concluante, fixée à l'avance.
+
+**Contrôle** : ES, log(ES) et DE retrouvent exactement les scores de l'extension 1.
+
+| Feature | Intra-séance | Δ vs ES (sujets > ES) | Inter-sujets | Δ vs ES (sujets > ES) |
+|---|---|---|---|---|
+| exp(z) | 47,9 ± 8,6 | −5,0 (1/8) | 33,9 ± 1,1 | −1,3 (2/8) |
+| ES² | 46,0 ± 9,2 | **−7,0 (0/8)**, p_Holm = 0,047 | 33,6 ± 0,6 | −1,6 (2/8) |
+| ES | 52,9 ± 11,3 | réf. | 35,2 ± 4,4 | réf. |
+| √ES | 54,9 ± 12,2 | +2,0 (5/8) | 44,1 ± 8,4 | **+8,9 (8/8)**, p_Holm = 0,047 |
+| rangs | 56,5 ± 10,9 | +3,6 (5/8) | 42,8 ± 7,4 | **+7,7 (8/8)**, p_Holm = 0,047 |
+| log(ES) | 56,5 ± 13,3 | +3,5 (7/8) | 41,2 ± 7,4 | **+6,0 (7/8)**, p_Holm = 0,047 |
+| DE | 57,1 ± 11,5 | +4,1 (6/8) | 41,0 ± 5,3 | **+5,8 (8/8)**, p_Holm = 0,047 |
+
+**Verdict pré-enregistré (intra-séance) : non concluante.**
+- La tendance est significative : ρ moyen = +0,61, p = 0,031.
+- Aucun résultat ne contredit l'hypothèse.
+- log(ES), DE et rangs sont à moins de 0,6 point les uns des autres.
+- En revanche, aucune feature compressive ne bat ES après correction de Holm (meilleur p_Holm : 0,44).
+
+En inter-sujets, à titre indicatif, les quatre conditions sont remplies : le verdict y est « soutenue »
+(ρ = +0,76, p = 0,008).
+
+**Lecture** (`figures/extension2.png`, détails dans `reports/extension2_resultats.md`) :
+- **Dilater les grandes valeurs nuit.** En intra-séance, ES² perd 7 points chez les 8 sujets et exp(z) en perd 5. En
+  inter-sujets, les deux features dilatantes tombent au hasard.
+- **Comprimer aide.** Les rangs, qui ne gardent que l'ordre des valeurs, font aussi bien que log(ES) et DE.
+- **Ce qui semble compter est de neutraliser la queue lourde**, et non l'entropie ni la forme exacte du logarithme.
+  En inter-sujets, √ES suffit déjà (44,1 %).
+- **Limites** : n = 8. Le lissage est placé avant la fonction pour √, ² et log, mais après pour exp et les rangs,
+  pour éviter toute fuite. Une seule configuration a été testée.
+
 ## 7. Limites
 
 - **n = 8 sujets.** Avec 8 sujets, un écart de 4 points ne peut pas être distingué de 0. Le plus petit p possible
@@ -325,6 +371,8 @@ ni aucune fenêtre n'a été exclu par nous.
 | Une figure du rapport | `src\figures.py <ladder\|bands\|paired\|smoothing\|qc\|leakage\|extension>` | ≈ 3 s |
 | Toutes les figures | `src\figures.py all` | ≈ 20 s |
 | Tout recalculer depuis les `.cnt` | `src\run_all.py` | ≈ 12 h 30 |
+| Extension 2 : tableau et verdict / figure | `src\extension2.py --analyse` ; `src\extension2.py --figure` | ≈ 5 s chacune |
+| Extension 2 : calculs (après les features) | `src\extension2.py` | ≈ 3 h 10 |
 
 Ces commandes ont été testées au gel du dépôt : régénérer tous les tableaux et les 7 figures prend 28 s, et les
 fichiers obtenus sont identiques octet pour octet à ceux du dépôt.

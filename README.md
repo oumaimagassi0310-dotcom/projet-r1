@@ -14,6 +14,8 @@ est-elle la meilleure ? Résultat visé : Tableau II, ligne *Ave.* (DE 84,22 % c
 | [reports/ecarts.md](reports/ecarts.md) | Tableau article contre reproduction et écarts expliqués (J3) |
 | [reports/faiblesse.md](reports/faiblesse.md) | Faiblesses testées : réglage sur le test, découpage par fenêtres (J4a) |
 | [reports/extension.md](reports/extension.md) | Extension pré-enregistrée : DE, log(ES), ES (J4b) |
+| [reports/extension2.md](reports/extension2.md) | Extension 2 pré-enregistrée : fonctions de ES, de exp(z) aux rangs (J5b) |
+| [reports/extension2_resultats.md](reports/extension2_resultats.md) | Résultats et verdict de l'extension 2 |
 | [reports/relecture.md](reports/relecture.md) | Grille de relecture pour l'autre groupe |
 | [reports/rapport.md](reports/rapport.md) | Rapport final |
 | [reports/journal.md](reports/journal.md) | Journal de bord : calculs, incidents, décisions |
@@ -27,7 +29,7 @@ python -m venv .venv
 Placer les données comme indiqué dans [data/README.md](data/README.md) (non versionnées).
 Toutes les commandes ci-dessous se lancent **depuis la racine du dépôt** avec `.venv\Scripts\python`.
 
-## Régénérer tableaux et figures depuis `results/` (sans réentraînement, ≈ 25 s au total)
+## Régénérer tableaux et figures depuis `results/` (sans réentraînement, ≈ 35 s au total)
 
 | Sortie | Commande |
 |---|---|
@@ -43,6 +45,8 @@ Toutes les commandes ci-dessous se lancent **depuis la racine du dépôt** avec 
 | Contrôles de qualité | `.venv\Scripts\python src\figures.py qc` |
 | Faiblesses (gain artificiel) | `.venv\Scripts\python src\figures.py leakage` |
 | Extension | `.venv\Scripts\python src\figures.py extension` |
+| Extension 2 : tableau, contrôle et verdict (`results/extension2/tableau.md`) | `.venv\Scripts\python src\extension2.py --analyse` |
+| Extension 2 : figure (`figures/extension2.png`) | `.venv\Scripts\python src\extension2.py --figure` |
 | Notebook d'exploration (EDA) | `.venv\Scripts\python notebooks\build_eda.py` (lit `data/interim/`, donc les données) |
 
 ## Tout relancer depuis les données brutes (≈ 12 h mesurées sur un i5-1155G7 à 4 cœurs)
@@ -63,6 +67,15 @@ Ce script enchaîne (durées mesurées, `results/timings.csv`) :
 relancer la même commande : ce qui est déjà calculé est sauté, et la progression s'affiche dans le terminal.
 Pour tout recalculer, supprimer `results/partial/`.
 
+**Extension 2** (pas incluse dans `run_all.py`, à lancer après les features ; ≈ 3 h 10 mesurées : intra-séance
+≈ 28 min, inter-sujets ≈ 2 h 39, dont 74 min pour exp(z)) :
+```powershell
+$env:PYTHONIOENCODING = "utf-8"   # nécessaire si la sortie est redirigée vers un fichier
+.venv\Scripts\python src\extension2.py --sessions 1_1   # test sur une session (≈ 2 min 20)
+.venv\Scripts\python src\extension2.py                  # tout (reprise via results/partial/extension2_*)
+```
+Sorties dans `results/extension2/` (CSV bruts, prédictions, `timings.csv`, `tableau.md`).
+
 Pour tester une étape sur une seule session : `--sessions 1_1` (features, ladder, intra, windowsplit, extension).
 
 ## Organisation
@@ -72,9 +85,10 @@ configs/r1.yaml     tous les paramètres (bandes, grilles, graine = 0, découpag
 src/                features, expériences, analyses, figures, contrôles J1
 notebooks/          01_eda.ipynb (exploration) + build_eda.py
 results/            résultats bruts (CSV par session × modèle × feature × bande × lissage × hyperparamètre),
-                    prédictions (preds_*.npz), tables/, timings.csv, contrôles de qualité
+                    prédictions (preds_*.npz), tables/, timings.csv, contrôles de qualité,
+                    extension2/ (extension 2)
 figures/            PNG du rapport
-reports/            carte, protocole, écarts, faiblesse, extension, relecture, rapport
+reports/            carte, protocole, écarts, faiblesse, extension, extension 2, relecture, rapport
 ```
 
 ## Reproductibilité
