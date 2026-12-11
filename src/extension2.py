@@ -320,7 +320,7 @@ def figure():
     axes[0].set_ylabel("Accuracy équilibrée (%)")
     fig.suptitle("Extension 2 — le gain de DE vient-il de la compression de ES ? (toutes bandes, LDS, 8 sujets)",
                  x=0.01, y=0.99, ha="left", fontsize=10)
-    fig.subplots_adjust(top=0.82, bottom=0.24, wspace=0.08)
+    fig.subplots_adjust(top=0.82, bottom=0.24, wspace=0.16)
     save(fig, "extension2")
 
 
